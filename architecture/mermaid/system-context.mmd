@@ -1,0 +1,25 @@
+%% Arenaxy — conceptual system context
+%% Based on declared stack + public product surfaces.
+%% Not reverse-engineered from private code.
+%% Does not invent microservices or undocumented integrations.
+flowchart TB
+  actorUser[Participant]
+  actorAdmin[Admin / Operator]
+
+  userApp[User Platform<br/>React / TypeScript / Vite]
+  adminApp[Admin Dashboard<br/>React / TypeScript / Vite]
+  api[Spring Boot application layer<br/>Java 21]
+  mysql[(MySQL)]
+  redis[(Redis)]
+  mq[RabbitMQ]
+  ws[WebSockets]
+
+  actorUser --> userApp
+  actorAdmin --> adminApp
+  userApp -->|HTTPS| api
+  adminApp -->|HTTPS| api
+  userApp <-->|Realtime| ws
+  ws --- api
+  api --> mysql
+  api --> redis
+  api --> mq

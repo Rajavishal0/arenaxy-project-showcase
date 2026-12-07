@@ -1,0 +1,20 @@
+%% Arenaxy — contest lifecycle (product-level / conceptual)
+%% Aligned with public arenaxy.com narrative.
+%% Implementation internals require confirmation.
+%% Not a verified private-code sequence.
+sequenceDiagram
+  actor User
+  participant Web as User Platform
+  participant API as Spring Boot API
+  participant Data as MySQL Redis RabbitMQ
+
+  User->>Web: Sign in and open Contests
+  Web->>API: Join contest wallet fee when configured
+  API->>Data: Persist entry
+  User->>Web: Draft CryptoStack and Bull Bear
+  Web->>API: Submit draft before lock
+  API->>Data: Persist locked stack
+  Note over API,Data: Live scoring while contest is open
+  API-->>Web: Score and rank updates WebSocket or API
+  API->>Data: Settlement
+  API-->>Web: Prize credit to Arenaxy wallet when eligible
